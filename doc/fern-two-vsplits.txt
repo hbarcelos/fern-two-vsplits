@@ -1,0 +1,81 @@
+*fern-two-vsplits.txt*  Fixed split targeting for fern
+
+==============================================================================
+INTRODUCTION                                                    *fern-two-vsplits*
+
+fern-two-vsplits is for users who keep a stable layout with a Fern drawer
+on one side and up to two editing panes (left/right). It guarantees that
+open actions from Fern go to a predictable pane:
+
+- If only one non-Fern window exists, it creates a vertical split and opens
+  to the requested side.
+- If two or more non-Fern windows exist, it opens in the left-most or
+  right-most non-Fern window.
+- Fern and quickfix/preview windows are ignored when selecting targets.
+
+This avoids the default behavior where Fern or other splits can shift the
+open target unpredictably.
+
+Behavior diagrams (Fern drawer on the left):
+
+Single edit window:
+  +-------------------------+
+  | Fern |        A         |
+  +-------------------------+
+  s  -> creates right vsplit, opens in right window
+  S  -> creates left vsplit, opens in left window
+
+Two edit windows:
+  +------------------------------+
+  | Fern |    A    |     B       |
+  +------------------------------+
+  s  -> opens in right-most (B)
+  S  -> opens in left-most (A)
+
+Quickfix or preview split present:
+  +------------------------------+
+  | Fern |    A    |     B       |
+  +------------------------------+
+  |         quickfix             |
+  +------------------------------+
+  s  -> opens in right-most (B)
+  S  -> opens in left-most (A)
+
+==============================================================================
+MAPPINGS                                                        *fern-two-vsplits-mappings*
+
+The plugin defines the following <Plug> mappings in fern buffers:
+
+  <Plug>(fern-two-vsplits-open-right)
+  <Plug>(fern-two-vsplits-open-left)
+
+By default, it maps:
+
+  s -> <Plug>(fern-two-vsplits-open-right)
+  S -> <Plug>(fern-two-vsplits-open-left)
+
+To disable these defaults, set:
+
+  let g:fern_two_vsplits_disable_default_mappings = 1
+
+If defaults are disabled, you can map your own keys, e.g.:
+
+  autocmd FileType fern nnoremap <buffer> s <Plug>(fern-two-vsplits-open-right)
+  autocmd FileType fern nnoremap <buffer> S <Plug>(fern-two-vsplits-open-left)
+
+==============================================================================
+OPTIONS                                                         *fern-two-vsplits-options*
+
+*g:fern_two_vsplits_mapping_open_right*
+  Mapping key for opening in right-most split (default: 's').
+  Only used when default mappings are enabled.
+
+*g:fern_two_vsplits_mapping_open_left*
+  Mapping key for opening in left-most split (default: 'S').
+  Only used when default mappings are enabled.
+
+*g:fern_two_vsplits_disable_default_mappings*
+  Disable default key mappings (default: 0).
+
+==============================================================================
+vim:tw=78:ft=help:norl
